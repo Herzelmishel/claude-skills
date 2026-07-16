@@ -51,10 +51,11 @@ Left-nav modules: **Home · Orders · Products (Inventory, Transfer, Purchase or
 ## Analytics
 - **Overview** dashboard (sessions, sales, orders, conversion funnel, traffic sources; customizable cards), **Live View** (real-time visitors map + orders, last 10 min), **Reports** (70+ prebuilt: Sales, Finance/Profit Margin [needs cost-per-item], Customers/cohort retention, Products/Inventory [7 reports], Traffic/Actions/Marketing/Insights). **Custom reports** (up to 200/store).
 - **Export** to CSV (Finance also PDF); UI shows ≤1000 rows but full dataset exports; large exports async/email. No native report scheduler — use **Flow Automation Scheduled Trigger**.
+- **SHOPLINE QL** (added 2026-06): a query language for custom analytics — pick metrics/filters/dimensions and define custom calculations for ad-hoc reports beyond the prebuilt/custom set.
 
 ## Content
 - **Metafields** on shop/products/variants/collections/customers/orders/pages/blogs/articles/locations. Types incl. text, `color, date, date_time, url, file_reference, json, weight, dimension, number_integer, number_decimal, rating, *_reference, boolean, money` and `list.*`. Key 3–30 chars, namespace 2–50; list ≤128 values; ≤25 metafields/request. Visibility MERCHANT_READ_WRITE/READ, PUBLIC_READ, PRIVATE, NONE.
-- **Metaobjects** — standalone reusable structured content (define schema → add entries → bind to theme).
+- **Metaobjects** — standalone reusable structured content (define schema → add entries → bind to theme). **OS 3.0 themes** can render metaobject content on storefront pages via dynamic sources in the theme editor (added 2026-06). UGC Multi-Language Translator now covers **metaobjects + rich-text & multi-value single-line metafields**.
 - **Navigation** (Online Store > Navigation): Main + footer menus, item types (Page, Product Category, Blog Posts, Blog Categories, External Link, Promotion Pages), drag reorder, nesting; Mega Menu Builder app.
 - **Pages** (Online Store > Page): rich-text custom pages; 8 undeletable system pages (Home, About, Shop All, Terms, Privacy, Return, Delivery, Anti-Fraud); SHOP Builder on select themes.
 - **Blogs** (Online Store > Blog): blogs → articles (cover, tags, author, template, schedule/hide), categories, SEO slug.
@@ -92,5 +93,15 @@ Left-nav modules: **Home · Orders · Products (Inventory, Transfer, Purchase or
 ## Themes / Online Store (summary; see api-cli-themes.md)
 - **Theme OS 3.0** (current) / Themes 2.0. Templating: **Handlebars** (2.0) / **Sline** engine (OS 3.0) — **not Liquid**.
 - Theme editor: Sections + Blocks (up to 5 nested levels in OS 3.0), global settings, header/footer, desktop/mobile, preview + QR. JSON templates (dynamic, editable) vs `.html` (static). Theme library: duplicate/publish/preview/rename/upload/download ZIP/**Edit code** (Layout, Templates, Sections, Snippets, Assets, Config, Locales). App Blocks + App Embed Blocks (not on checkout pages).
+
+## Recent platform updates (2026-06 / 07)
+- **Store Management — comments & @mentions**: collaborate inside **orders, customer profiles, and discount records** (comments, file attachments, @mention teammates).
+- **Admin — screen watermarks**: overlay user-identifying info across Admin/Dashboard to deter leaks; configured under Staff & Permissions.
+- **Subscriptions — discount controls**: choose whether a discount applies to subscription orders / one-time / both, and cap how many renewal cycles it stays active.
+- **POS — item-level sales attribution**: credit multiple staff to individual items within one order.
+- **Product Reviews — aggregated ratings for Combined Listings** (pools associated products' reviews on the combined PDP).
+- **SHOPLINE Payments — failed-payout email alerts** now in all regions (was HK-only).
+- **Multichannel Connect — abnormal-order email alerts** for imported orders.
+- **Analytics — SHOPLINE QL** (see Analytics); **Metaobjects on OS 3.0 storefronts** (see Content); **Flash Sales API** + **points-redemption GraphQL** (see api-cli-themes.md); **`null`-on-string API version change** v20261201 (see api-cli-themes.md).
 
 For API endpoints, scopes, CLI, themes and webhooks see [api-cli-themes.md](api-cli-themes.md).

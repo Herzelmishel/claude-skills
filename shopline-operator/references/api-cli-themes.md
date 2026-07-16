@@ -5,6 +5,7 @@ Automation surface for operators. Sources: `developer.shopline.com`, `open-api.d
 ## Admin REST API
 - **Base**: `https://{handle}.myshopline.com/admin/openapi/{version}/...`
 - **Versioning**: date-based `vYYYYMMDD` (e.g. `v20260301`); new version ~quarterly; each stable version supported ~12 months. Removed elements fall back to latest stable.
+- **⚠️ Version behavior change — `null` on string fields (Update Order / Edit Draft Order):** on `v20260901` and earlier, passing `null` for a string field **overwrites it to empty (`""`)**. From **`v20261201`** onward, passing `null` **preserves the existing value**. To *clear* a field on `v20261201+`, send an explicit `""` (not `null`). Audit integrations before bumping the version. (Confirmed June 2026 API release notes.)
 - **Headers**:
   ```
   Authorization: Bearer {access_token}
@@ -41,6 +42,15 @@ Limits: title ≤255, body_html ≤512KB, **max 5 options / 500 variants / 502 m
 - Customers: create/manage, tags, groups, store credit, points. Scopes `read_customers`/`write_customers`.
 - Inventory/locations: stock by SKU, multi-warehouse, bulk qty. Scopes `read_inventory`/`write_inventory`, `read_location`.
 - Discounts/price rules: scopes `read_price_rules`/`write_price_rules`, `read_discounts`/`write_discounts`.
+
+### Flash Sales (App Open API, added 2026-06; needs `write_flash_sales`)
+Full CRUD for time-boxed sales + SKU management (SKUs are set separately from activity creation).
+- Create: `POST /admin/openapi/v20261201/sales/plugin/flash_sale/activities.json`
+  — body: `title` (≤255), `starts_at` (ISO 8601, req), `ends_at`+`has_ends_at`, `combined_with_discounts`, `has_promotion_restrictions`, `promotion_restrictions_type` (1 activity / 2 SKU / 3 product), `applies_to_all_channels`, `applies_to_all_markets`. **Creating the activity does NOT set SKUs.**
+- Update / Get / List / Delete activity; **Update SKUs** (bulk, async) + **Get SKUs**; poll **SKU-update task result** and **failed-SKU records** for the async job.
+
+### Member System points (GraphQL, added 2026-06)
+- `pointRedemptionRule` — paginated (`first/after/last/before/reverse`, `edges/nodes/pageInfo`) list of active point-redemption rules; optional `channel` filter (default `ONLINE_STORE`).
 
 ## Auth
 ### OAuth 2.0 (public & custom apps)
