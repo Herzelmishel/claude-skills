@@ -50,6 +50,13 @@ mkdir -p ~/.claude/agents && cp claude-skills/dev-team-lead/agents/team-*.md ~/.
 
 Then start a new session and run `/dev-team-lead <task>`.
 
+To use the team for every coding task instead of calling it by hand, add this line to
+`~/.claude/CLAUDE.md` (it applies from the next session):
+
+```text
+- **dev-team-lead**: for ANY task that writes or changes code, tests or config (features, fixes, refactors, scripts), invoke it first (also `/dev-team-lead`). It classifies the task: tier S jobs are done directly with no extra agents, larger ones go to the team (`team-member`, `team-runner`, `team-advisor`). Not for non-code work (writing, research, outreach, docs-only edits).
+```
+
 ## Install
 
 Copy or symlink a skill into your Claude Code skills directory:
