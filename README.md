@@ -22,12 +22,33 @@ taxes/markets, themes, sales channels, and the Admin API / CLI.
 - `scripts/complete_products_csv.py` — fill blank product fields realistically
 - `scripts/seed_products_api.py` — create products via the Admin REST API
 
-### `dev-team-lead` (build prompt only, not built yet)
-A cost-tuned dev team for Claude Code on top of the ECC plugin's skills: Opus 5.5 leads,
-Sonnet 5.5 members do most of the work, Haiku 5.5 runners do mechanical work, and
-Fable 5.2 is a rarely-called read-only advisor.
+### `dev-team-lead`
+A cost-tuned, test-first dev team for Claude Code on top of the
+[ECC plugin](https://github.com/affaan-m/ECC)'s skills. The main session is the lead
+(meant for Opus 5.5): it plans, delegates and verifies. Sonnet 5.5 members do most of the
+work with mandatory TDD, Haiku 5.5 runners do mechanical work, and Fable 5.2 is a
+rarely-called read-only advisor. Tasks are sized S/M/L so small jobs spawn no agents.
 
-- `BUILD-PROMPT.md` — the prompt that researches, then builds the skill and agent files
+- `SKILL.md` — the lead's playbook: TDD rule, cost rules, tiers and budgets, routing, flow, roster, report format
+- `skill-map.md` — which ECC skill or agent to use on which trigger, and what not to use
+- `agents/team-member.md` — Sonnet member, test-first
+- `agents/team-runner.md` — Haiku runner, exact instructions only
+- `agents/team-advisor.md` — Fable advisor, read-only
+- `BUILD-PROMPT.md` — the prompt these files were built from
+
+Requires the ECC plugin; `skill-map.md` points at ECC 2.2.3 paths, so adjust them to your
+installed version. Optional: [graphify](https://pypi.org/project/graphifyy/) for graph
+queries. The agents go in a different folder from the skill:
+
+```bash
+ln -s "$PWD/claude-skills/dev-team-lead" ~/.claude/skills/dev-team-lead
+```
+
+```bash
+mkdir -p ~/.claude/agents && cp claude-skills/dev-team-lead/agents/team-*.md ~/.claude/agents/
+```
+
+Then start a new session and run `/dev-team-lead <task>`.
 
 ## Install
 
