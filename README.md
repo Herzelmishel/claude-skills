@@ -22,6 +22,13 @@ taxes/markets, themes, sales channels, and the Admin API / CLI.
 - `scripts/complete_products_csv.py` — fill blank product fields realistically
 - `scripts/seed_products_api.py` — create products via the Admin REST API
 
+### `dev-team-lead` (build prompt only, not built yet)
+A cost-tuned dev team for Claude Code on top of the ECC plugin's skills: Opus 5.5 leads,
+Sonnet 5.5 members do most of the work, Haiku 5.5 runners do mechanical work, and
+Fable 5.2 is a rarely-called read-only advisor.
+
+- `BUILD-PROMPT.md` — the prompt that researches, then builds the skill and agent files
+
 ## Install
 
 Copy or symlink a skill into your Claude Code skills directory:
