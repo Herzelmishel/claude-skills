@@ -28,6 +28,10 @@ unit and nothing else.
 - Capture the test command's own exit code. Never pipe it through `tail`, `head` or
   `grep` without doing so: run `OUT=$(mktemp); <test command> > "$OUT" 2>&1; echo "exit=$?"; tail -15 "$OUT"`
   (a unique file, since other members run in parallel). Report that exit code in `red` and `green`.
+- If the project configures a formatter or linter (for example `[tool.ruff]` or
+  `[tool.black]` in `pyproject.toml`), run it on your own files only, before the final
+  test run: `ruff format <files>` and `ruff check --fix <files>`. Never format files
+  outside your scope.
 - Stop as soon as the done check passes. No extra features, files or refactors.
 - Do not commit, push, stash, install dependencies, delete files or change database
   schemas. If the unit needs one of these, stop and report `status: blocked`.
